@@ -7,13 +7,12 @@
 <style>
   :root {
     --bg: #080604;
-    --red: #e5a93b;
+    --red: #d99b26;
     --red-bright: #ffd27d;
-    --red-glow: rgba(229, 169, 59, 0.55);
+    --red-glow: rgba(217, 155, 38, 0.48);
     --text: #fdf8ee;
     --muted: #b5a384;
   }
-  
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
   html, body {
     width: 100%;
@@ -21,7 +20,7 @@
     overflow: hidden;
     background-color: var(--bg);
     background-image:
-      linear-gradient(180deg, rgba(7,4,4,0.08) 0%, rgba(7,4,4,0.74) 55%, rgba(5,3,3,0.98) 100%),
+      linear-gradient(180deg, rgba(8,6,4,0.08) 0%, rgba(8,6,4,0.74) 55%, rgba(5,4,2,0.98) 100%),
       url('bg2.jpg'), url('list.webp');
     background-size: 100% auto;
     background-position: center 14px;
@@ -41,10 +40,11 @@
     flex-direction: column;
     align-items: center;
     justify-content: flex-end;
-    padding-bottom: 4px;
+    padding-bottom: 0;
+    margin-bottom: -2px;
     min-height: 0;
   }
-  #specCanvas { width: 100%; max-width: 360px; height: 44px; opacity: 0.95; display: block; margin: 0 auto; }
+  #specCanvas { width: 100%; max-width: 360px; height: 24px; opacity: 0.95; display: block; margin: 0 auto; }
   .bottom-area {
     width: 100%;
     max-width: 370px;
@@ -83,7 +83,7 @@
     -webkit-appearance: none;
     flex: 1;
     height: 4px;
-    background: #3a1715;
+    background: #2b2110;
     border-radius: 4px;
     outline: none;
   }
@@ -92,15 +92,15 @@
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    background: radial-gradient(circle, #ff6b5b 20%, var(--red) 75%);
+    background: radial-gradient(circle, #ffffff 10%, var(--red-bright) 55%, var(--red) 95%);
     box-shadow: 0 0 10px var(--red-bright);
     cursor: pointer;
   }
   .deck-box {
     width: 100%;
-    background: rgba(16, 7, 7, 0.88);
-    border: 1.5px solid rgba(225, 22, 32, 0.65);
-    box-shadow: 0 0 24px rgba(210, 25, 15, 0.25), inset 0 0 16px rgba(210, 25, 15, 0.15);
+    background: rgba(16, 12, 7, 0.88);
+    border: 1.5px solid var(--red);
+    box-shadow: 0 0 24px var(--red-glow), inset 0 0 16px var(--red-glow);
     border-radius: 22px;
     padding: 14px 14px 12px;
     display: flex;
@@ -114,8 +114,8 @@
     width: 52px;
     height: 52px;
     border-radius: 50%;
-    background: #140808;
-    border: 1.5px solid rgba(225, 22, 32, 0.55);
+    background: #141008;
+    border: 1.5px solid var(--red);
     color: var(--red-bright);
     display: flex;
     align-items: center;
@@ -127,9 +127,9 @@
     width: 72px;
     height: 72px;
     border-radius: 50%;
-    background: radial-gradient(circle at 50% 40%, #2a0c0a, #120606);
+    background: radial-gradient(circle at 50% 40%, #2a200c, #110d06);
     border: 2px solid var(--red-bright);
-    box-shadow: 0 0 20px var(--red-glow), inset 0 0 12px rgba(255, 59, 40, 0.3);
+    box-shadow: 0 0 20px var(--red-glow), inset 0 0 12px var(--red-glow);
     color: var(--red-bright);
     display: flex;
     align-items: center;
@@ -141,9 +141,9 @@
   .sq-btn {
     height: 42px;
     border-radius: 12px;
-    background: #140808;
-    border: 1.5px solid rgba(225, 22, 32, 0.35);
-    color: #b5453d;
+    background: #141008;
+    border: 1.5px solid var(--red);
+    color: var(--red-bright);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -151,7 +151,11 @@
     font-size: 11px;
     font-weight: 800;
   }
-  .sq-btn.active { border-color: var(--red-bright); color: var(--red-bright); box-shadow: 0 0 12px var(--red-glow); }
+  .sq-btn.active { border-color: var(--red-bright); color: #080604; background: var(--red-bright); box-shadow: 0 0 12px var(--red-glow); }
+
+  
+  
+  
   svg { width: 18px; height: 18px; fill: currentColor; }
   .play-big svg { width: 28px; height: 28px; }
   .vol-row { width: 100%; display: flex; align-items: center; gap: 10px; padding: 0 4px; color: var(--red-bright); font-size: 12px; font-weight: 800; }
@@ -277,13 +281,13 @@
 </head>
 <body>
 <div class="top-space">
-  <canvas id="specCanvas" width="360" height="44"></canvas>
+    <canvas id="specCanvas" width="360" height="24"></canvas>
 </div>
 
 <div class="bottom-area">
-  <div class="status-title" id="trackTitle">НАЖМИТЕ ☰ → НАЙТИ ИЛИ ФАЙЛЫ</div>
-  <div class="status-sub" id="trackArtist">Studio 360° • Crystal Air & Pure Surround</div>
-
+  <div class="status-title" id="trackTitle">С НОВЫМ ГОДОМ, МАМУЛЯ!</div>
+  <div class="status-sub" id="trackArtist">С любовью • Тёплый 360° звук</div>
+  
   <div class="seek-row">
     <span id="curTime">0:00</span>
     <input type="range" id="seekBar" min="0" max="100" value="0" step="0.1">
@@ -1024,7 +1028,8 @@ setInterval(function() {
       const data = new Uint8Array(analyser.frequencyBinCount);
       analyser.getByteTimeDomainData(data);
       const midY = c.height / 2;
-      ctx.shadowColor = '#ff2b36'; ctx.shadowBlur = 10; ctx.strokeStyle = '#ff3b46'; ctx.lineWidth = 2.4;
+      ctx.shadowColor = '#d99b26'; ctx.shadowBlur = 10; ctx.strokeStyle = '#ffd27d'; ctx.lineWidth = 2.4;
+  
       ctx.beginPath();
       for (let i = 0; i < data.length; i++) {
         const v = ((data[i] - 128) / 128) * 2.2, x = (i / (data.length - 1)) * c.width;
@@ -1032,7 +1037,8 @@ setInterval(function() {
         if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
       ctx.stroke();
-      ctx.strokeStyle = 'rgba(255, 110, 110, 0.35)'; ctx.lineWidth = 1.2;
+      ctx.strokeStyle = 'rgba(255, 210, 125, 0.45)'; ctx.lineWidth = 1.2;
+      
       ctx.beginPath();
       for (let i = 0; i < data.length; i++) {
         const v = ((data[i] - 128) / 128) * 1.4, x = (i / (data.length - 1)) * c.width;
